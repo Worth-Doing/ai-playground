@@ -1,65 +1,203 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import {
+  Search,
+  MessageSquare,
+  GitCompare,
+  Binary,
+  ImageIcon,
+  History,
+  Sparkles,
+  ArrowRight,
+  Zap,
+  Globe,
+  Shield,
+  DollarSign,
+} from "lucide-react";
+
+const playgroundModes = [
+  {
+    href: "/playground",
+    icon: MessageSquare,
+    title: "Chat Playground",
+    description:
+      "Test any LLM with streaming, parameter tuning, and full conversation history.",
+    color: "from-blue-500/20 to-blue-600/5",
+    iconColor: "text-blue-400",
+  },
+  {
+    href: "/compare",
+    icon: GitCompare,
+    title: "Compare Lab",
+    description:
+      "Send one prompt to multiple models. Compare speed, quality, and cost side by side.",
+    color: "from-purple-500/20 to-purple-600/5",
+    iconColor: "text-purple-400",
+  },
+  {
+    href: "/models",
+    icon: Search,
+    title: "Model Explorer",
+    description:
+      "Browse 349+ models across 55 providers. Filter by capability, price, and context window.",
+    color: "from-emerald-500/20 to-emerald-600/5",
+    iconColor: "text-emerald-400",
+  },
+  {
+    href: "/embeddings",
+    icon: Binary,
+    title: "Embeddings Lab",
+    description:
+      "Generate vector embeddings and compute cosine similarity between texts.",
+    color: "from-amber-500/20 to-amber-600/5",
+    iconColor: "text-amber-400",
+  },
+  {
+    href: "/images",
+    icon: ImageIcon,
+    title: "Image Lab",
+    description:
+      "Generate images with AI models. Control aspect ratio, resolution, and more.",
+    color: "from-rose-500/20 to-rose-600/5",
+    iconColor: "text-rose-400",
+  },
+  {
+    href: "/costs",
+    icon: DollarSign,
+    title: "Cost Tracker",
+    description:
+      "Track spending per model and provider. Visualize usage analytics and cost breakdowns.",
+    color: "from-green-500/20 to-green-600/5",
+    iconColor: "text-green-400",
+  },
+  {
+    href: "/history",
+    icon: History,
+    title: "Request History",
+    description:
+      "View, rerun, and analyze all your past requests across all playground modes.",
+    color: "from-cyan-500/20 to-cyan-600/5",
+    iconColor: "text-cyan-400",
+  },
+];
+
+const features = [
+  {
+    icon: Zap,
+    title: "Real-time Streaming",
+    description: "Watch responses generate token by token with SSE streaming.",
+  },
+  {
+    icon: Globe,
+    title: "55+ Providers",
+    description:
+      "Access OpenAI, Anthropic, Google, Meta, Mistral, and more through one API.",
+  },
+  {
+    icon: Shield,
+    title: "Secure Proxy",
+    description:
+      "API keys never touch the browser. All requests are proxied through the server.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple-500/5" />
+        <div className="relative px-8 py-20">
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur-sm">
+              <Sparkles className="h-4 w-4 text-primary" />
+              Powered by OpenRouter · 349 models · 55 providers
+            </div>
+            <h1 className="text-5xl font-bold tracking-tight text-foreground">
+              AI Playground
+            </h1>
+            <p className="mt-2 text-lg font-medium text-primary">
+              by WorthDoing.ai
+            </p>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+              A unified interface to explore, test, compare, and understand AI
+              models. From chat to embeddings to image generation — all in one
+              place.
+            </p>
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <Link
+                href="/playground"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Open Playground
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/models"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              >
+                Explore Models
+              </Link>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Feature pills */}
+      <section className="border-b border-border px-8 py-8">
+        <div className="mx-auto flex max-w-4xl items-center justify-center gap-8">
+          {features.map((feat) => (
+            <div key={feat.title} className="flex items-center gap-3">
+              <div className="rounded-lg bg-primary/10 p-2">
+                <feat.icon className="h-4 w-4 text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-foreground">
+                  {feat.title}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {feat.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* Playground Modes Grid */}
+      <section className="px-8 py-12">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-8 text-center text-xl font-semibold text-foreground">
+            Choose a Playground Mode
+          </h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {playgroundModes.map((mode) => (
+              <Link
+                key={mode.href}
+                href={mode.href}
+                className="group relative overflow-hidden rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5"
+              >
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${mode.color} opacity-0 transition-opacity group-hover:opacity-100`}
+                />
+                <div className="relative">
+                  <mode.icon className={`h-8 w-8 ${mode.iconColor} mb-4`} />
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {mode.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {mode.description}
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                    Open <ArrowRight className="h-3 w-3" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
