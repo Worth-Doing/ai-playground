@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WhatDoing-AI/brand-assets/main/png/variants/04-horizontal.png" alt="WorthDoing.ai" width="600" />
+  <img src="https://raw.githubusercontent.com/Worth-Doing/brand-assets/main/png/variants/04-horizontal.png" alt="WorthDoing.ai" width="600" />
 </p>
 
 <h1 align="center">AI Playground</h1>
@@ -272,7 +272,7 @@ Browser  ──>  Next.js API Routes  ──>  OpenRouter API
 
 ```bash
 # Clone the repository
-git clone https://github.com/WhatDoing-AI/ai-playground.git
+git clone https://github.com/Worth-Doing/ai-playground.git
 cd ai-playground
 
 # Install dependencies
@@ -422,7 +422,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WhatDoing-AI/brand-assets/main/png/variants/04-horizontal.png" alt="WorthDoing.ai" width="300" />
+  <img src="https://raw.githubusercontent.com/Worth-Doing/brand-assets/main/png/variants/04-horizontal.png" alt="WorthDoing.ai" width="300" />
   <br /><br />
   <strong>Built with care by <a href="https://worthdoing.ai">WorthDoing.ai</a></strong>
   <br />
